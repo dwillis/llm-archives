@@ -1,5 +1,6 @@
 import os
 import json
+import time
 
 from groq import Groq
 
@@ -63,7 +64,10 @@ for i, story in enumerate(stories):
     
     # Get the story link
     story_link = story.get("link", "")
-    
+
+    if i > 0:
+        time.sleep(2)
+
     # Call the model with the structured prompt
     chat_completion = client.chat.completions.create(
         messages=[

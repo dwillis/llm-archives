@@ -18,4 +18,9 @@ Then type: python get_stories.py
 
 You should see a file called maryland_matters_posts.json appear. Let's look at it. It contains some details of recent Maryland Matters stories.
 
+If existing stories contain only summaries, run `python get_stories.py --refresh`
+to re-download the full text of every saved story. Regular runs also retry
+summary-only stories when they are the latest story in a category.
+
 Back in the Terminal, type: python entity_extraction.py and watch the output.
+The script waits two seconds between Groq requests to help reduce rate limits.
