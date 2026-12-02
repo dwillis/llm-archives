@@ -23,7 +23,7 @@ chat_completion = client.chat.completions.create(
             "content": f"Identify the people, places, and organizations in the following text: {story_content}.",
         }
     ],
-    model="llama3-70b-8192",
+    model="qwen/qwen3.8-27b",
 )
 
 # Print the result
