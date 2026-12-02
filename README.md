@@ -12,10 +12,10 @@ Click the green "New Repository Secret" button and paste your API Key into the "
 
 From there, click the green "Code" button and create a new Codespace in the Codespaces tab.
 
-In the Terminal type the following: pip install requests groq and hit enter.
+In the Terminal type the following: pip install requests groq beautifulsoup4 feedparser and hit enter.
 
 Then type: python get_stories.py
 
-You should see a file called cns_maryland_posts.json appear. Let's look at it. It contains some details of the past 10 CNS stories.
+You should see a file called maryland_matters_posts.json appear. Let's look at it. It contains some details of recent Maryland Matters stories.
 
 Back in the Terminal, type: python entity_extraction.py and watch the output.
