@@ -12,7 +12,7 @@ Click the green "New Repository Secret" button and paste your API Key into the "
 
 From there, click the green "Code" button and create a new Codespace in the Codespaces tab.
 
-In the Terminal type the following: pip install requests groq and hit enter.
+In the Terminal type the following: pip install requests groq beautifulsoup4 feedparser and hit enter.
 
 Then type: python get_stories.py
 
