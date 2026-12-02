@@ -95,12 +95,26 @@ def fetch_full_content(article_url: str) -> str:
         if article_container:
             paragraphs = article_container.find_all('p')
             text = '\n\n'.join([p.get_text().strip() for p in paragraphs if p.get_text().strip()])
-            return text
+            return clean_content(text)
 
         return ""
     except Exception as e:
         print(f"Error fetching {article_url}: {e}")
         return ""
+
+
+def clean_content(text: str) -> str:
+    """Drop the byline and States Newsroom footer that wrap every story.
+
+    Left in, they make entity extraction report "Maryland Matters",
+    "States Newsroom" and the editor's name for every story.
+    """
+    paragraphs = [
+        p for p in text.split("\n\n")
+        if not (p.startswith("by ") and ", Maryland Matters" in p)
+        and not p.startswith("Maryland Matters is part of States Newsroom")
+    ]
+    return "\n\n".join(paragraphs)
 
 
 def create_entry_json(article_data: dict, content_text: str, category_slug: str) -> dict:
@@ -161,6 +175,7 @@ def load_existing() -> dict:
         saved = json.load(f)
     for story in saved:
         story.setdefault("feed_categories", [])
+        story["content"] = clean_content(story["content"])
     return {story["id"]: story for story in saved}
 
 
