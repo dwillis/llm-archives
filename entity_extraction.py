@@ -23,15 +23,27 @@ Analyze the following news article text and extract entities mentioned. Return O
 {{
   "people": ["Person Name 1", "Person Name 2", ...],
   "places": ["Place Name 1", "Place Name 2", ...],
-  "organizations": ["Organization Name 1", "Organization Name 2", ...]
+  "organizations": ["Organization Name 1", "Organization Name 2", ...],
+  "infrastructure": ["Project or Facility 1", ...],
+  "laws_and_programs": ["Law, Bill, Policy or Program 1", ...],
+  "events": ["Event 1", ...]
 }}
+
+Category definitions:
+- people: named individuals
+- places: countries, states, counties, cities, neighborhoods, bodies of water and other geographic areas
+- organizations: government agencies, legislatures, courts, companies, nonprofits, advocacy groups, unions and schools
+- infrastructure: named transportation projects, roads, bridges, transit lines, power lines, plants and buildings (for example "Red Line", "American Legion Bridge")
+- laws_and_programs: named laws, bills, court cases, budgets, plans, policies and government programs (for example "Consolidated Transportation Program")
+- events: named events such as storms, wars, elections, hearings, auctions and economic periods (for example "Great Recession")
 
 Make sure to:
 1. Include only entities that are explicitly mentioned in the text
 2. Only return the JSON object, with no additional text before or after
 3. Use empty arrays for categories where no entities are found
 4. Remove any duplicate entities within each category
-5. Only include proper nouns (capitalize names appropriately)
+5. Put each entity in only one category
+6. Use the full name of each entity as written in the text (capitalize names appropriately)
 
 Text to analyze:
 ---
@@ -62,7 +74,7 @@ for i, story in enumerate(stories):
         ],
         model="qwen/qwen3.8-27b",
         temperature=0,
-        max_completion_tokens=1024,
+        max_completion_tokens=4096,
         top_p=1,
         stream=False,
         response_format={"type": "json_object"},

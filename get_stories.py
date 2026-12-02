@@ -93,14 +93,24 @@ def fetch_full_content(article_url: str) -> str:
         # Find the article content in articleContainer div
         article_container = soup.find('div', class_='articleContainer')
         if article_container:
-            paragraphs = article_container.find_all('p')
-            text = '\n\n'.join([p.get_text().strip() for p in paragraphs if p.get_text().strip()])
-            return clean_content(text)
+            paragraphs = [
+                p.get_text().strip()
+                for p in article_container.find_all('p')
+                if p.get_text().strip() and not is_link_only(p)
+            ]
+            return clean_content('\n\n'.join(paragraphs))
 
         return ""
     except Exception as e:
         print(f"Error fetching {article_url}: {e}")
         return ""
+
+
+def is_link_only(paragraph) -> bool:
+    """True for a paragraph that is nothing but a link, such as the
+    related-story headlines Maryland Matters places inside articles."""
+    link_text = "".join(a.get_text() for a in paragraph.find_all("a")).strip()
+    return bool(link_text) and link_text == paragraph.get_text().strip()
 
 
 def clean_content(text: str) -> str:
@@ -179,10 +189,27 @@ def load_existing() -> dict:
     return {story["id"]: story for story in saved}
 
 
+def refresh_saved(stories: dict) -> None:
+    """Download the text of every saved story again, using the current cleanup."""
+    for story in stories.values():
+        print(f"Refreshing {story['title'][:50]}...")
+        content_text = fetch_full_content(story["link"])
+        if content_text:
+            story["content"] = content_text
+        else:
+            print("  Couldn't fetch; keeping the saved text")
+
+
 def main():
-    """Main entry point."""
+    """Main entry point.
+
+    Run with --refresh to re-download the text of stories already saved.
+    """
     stories = load_existing()
     count_before = len(stories)
+
+    if "--refresh" in sys.argv:
+        refresh_saved(stories)
 
     total_scraped = 0
     for category_slug, feed_url in CATEGORIES.items():
