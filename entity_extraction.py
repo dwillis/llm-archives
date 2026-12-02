@@ -60,7 +60,7 @@ for i, story in enumerate(stories):
                 "content": formatted_prompt,
             }
         ],
-        model="meta-llama/llama-4-scout-17b-16e-instruct",
+        model="qwen/qwen3.8-27b",
         temperature=0,
         max_completion_tokens=1024,
         top_p=1,
